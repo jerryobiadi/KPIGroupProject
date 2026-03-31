@@ -2,14 +2,13 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
 
 # Database imports
-from backend.database import engine, Base
-import models
+from app.database import engine, Base
+from app import models
 
 # Routers
-from backend.routers import auth
+from app.routers import auth, users
 
 # Create tables
 Base.metadata.create_all(bind=engine)
@@ -28,18 +27,15 @@ app.add_middleware(
         "http://localhost:5500",
         "http://127.0.0.1:5500",
         "http://localhost:3000",
-        "*"
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Static files
-app.mount("/files/docs", StaticFiles(directory="docs"), name="docs-files")
-
 # Routers
 app.include_router(auth.router, prefix="/auth", tags=["Authentication"])
+app.include_router(users.router, prefix="/api", tags=["Users"])
 
 # Root endpoint
 @app.get("/", tags=["Health"])

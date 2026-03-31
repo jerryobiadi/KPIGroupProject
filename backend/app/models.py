@@ -2,7 +2,7 @@
 
 from sqlalchemy import Column, String, Enum, Integer, Numeric, Date, ForeignKey, Text, Boolean
 from sqlalchemy.dialects.postgresql import UUID
-from database import Base
+from app.database import Base
 import uuid
 from enum import Enum as PyEnum
 
