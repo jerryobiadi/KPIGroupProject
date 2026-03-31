@@ -5,11 +5,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 # Database imports
-from database import engine, Base
+from backend.database import engine, Base
 import models
 
 # Routers
-from routers import auth
+from backend.routers import auth
 
 # Create tables
 Base.metadata.create_all(bind=engine)
